@@ -1,3 +1,5 @@
+from typing import Self
+
 from approvaltests import Namer, Optional, override
 
 from src.file_name_template import FileTemplate
@@ -9,6 +11,11 @@ class DefaultNamer(Namer):
     def __init__(self, file_template: FileTemplate):
         self.file_template = file_template
     
+    @classmethod
+    def create(cls, target_folder_path: str) -> Self:
+        instance = cls(DefaultFileTemplate(target_folder_path))
+        instance.set_extension(".json")
+        return instance
 
     def set_extension(self, extension_with_dot: str) -> None:
         self.file_template.set_extension(extension_with_dot)
